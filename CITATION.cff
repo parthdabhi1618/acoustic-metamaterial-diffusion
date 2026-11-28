@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite this repository."
+title: "MNCC-DDPM: Conditional Diffusion for Inverse Design of Ultraslim Acoustic Metamaterials"
+abstract: >-
+  A conditional denoising diffusion model that inverts a thermoviscous acoustic
+  simulator: given a target absorption spectrum, it generates 10-dimensional
+  meta-element geometries that reproduce it. Trained and evaluated on a
+  paper-faithful reproduction of the modified non-uniform coiled-up channel
+  (MNCC) design space.
+type: software
+license: MIT
+repository-code: "https://github.com/<your-username>/mncc-ddpm"
+authors:
+  - family-names: "Dabhi"
+    given-names: "Parth"
+keywords:
+  - acoustic metamaterials
+  - inverse design
+  - diffusion models
+  - generative design
+  - thermoviscous acoustics
+  - deep learning
+version: "1.0.0"
+date-released: "2026-11-28"
+references:
+  - type: article
+    title: "3D printed broadband ultraslim sound-absorbing metamaterial via high dissipation"
+    authors:
+      - family-names: "Zeng"
+        given-names: "K."
+      - family-names: "Li"
+        given-names: "Z."
+      - family-names: "Guo"
+        given-names: "Z."
+      - family-names: "Chen"
+        given-names: "Y."
+      - family-names: "Yang"
+        given-names: "G."
+      - family-names: "Hu"
+        given-names: "C."
+      - family-names: "Assouar"
+        given-names: "B."
+      - family-names: "Wang"
+        given-names: "Z."
+    journal: "Virtual and Physical Prototyping"
+    volume: 21
+    issue: 1
+    start: e2669702
+    year: 2026
+    doi: "10.1080/17452759.2026.2669702"

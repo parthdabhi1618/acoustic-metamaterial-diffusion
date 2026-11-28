@@ -1,0 +1,134 @@
+{
+  "comparison": {
+    "Diffusion (DDPM)": {
+      "rmse_mean": 0.011631105674405857,
+      "rmse_best_of_8": 0.005612813777684135,
+      "diversity": 2.851311586556803
+    },
+    "Regression MLP (1 design)": {
+      "rmse_mean": 0.048383015069622747,
+      "rmse_best_of_8": 0.048383015069622747,
+      "diversity": 0.0
+    },
+    "Nearest-neighbour retrieval": {
+      "rmse_mean": 0.03438487048795034,
+      "rmse_best_of_8": 0.023969981600709088,
+      "diversity": 3.399407094580894
+    },
+    "Random training designs": {
+      "rmse_mean": 0.40019535492247477,
+      "rmse_best_of_8": 0.24261666772969964,
+      "diversity": 4.4075066156457305
+    }
+  },
+  "comparison_full_band": {
+    "diffusion_rmse_mean": 0.009098540192101016,
+    "diffusion_rmse_best_of_8": 0.0043124679750093636
+  },
+  "novelty": {
+    "median_nn_distance_generated": 1.1375722885131836,
+    "median_nn_distance_unseen_test_designs": 1.1319105625152588
+  },
+  "non_uniqueness": {
+    "spectrum_rmse": 0.02764103375375271,
+    "design_distance": 6.8540660423964574,
+    "typical_random_distance": 4.359710037687257
+  },
+  "guidance_sweep": [
+    {
+      "scale": 0.0,
+      "rmse_mean": 0.3927474753272648,
+      "rmse_best_of_8": 0.23307001196446966,
+      "diversity": 4.3691699342274575
+    },
+    {
+      "scale": 1.0,
+      "rmse_mean": 0.012907891879621576,
+      "rmse_best_of_8": 0.00505693347694872,
+      "diversity": 2.8472682787670247
+    },
+    {
+      "scale": 2.0,
+      "rmse_mean": 0.08211428383069556,
+      "rmse_best_of_8": 0.00996971410999191,
+      "diversity": 3.584086910293478
+    },
+    {
+      "scale": 3.0,
+      "rmse_mean": 0.26310842505903465,
+      "rmse_best_of_8": 0.04315017842572326,
+      "diversity": 5.070227122556549
+    },
+    {
+      "scale": 4.0,
+      "rmse_mean": 0.37848678210269593,
+      "rmse_best_of_8": 0.16560620638745513,
+      "diversity": 5.778335701538921
+    }
+  ],
+  "robustness": [
+    {
+      "shift": 0.0,
+      "diffusion_best_of_32": 0.004466393557740609,
+      "closest_training": 0.026334572583436966
+    },
+    {
+      "shift": 0.03,
+      "diffusion_best_of_32": 0.0058678344477669075,
+      "closest_training": 0.02840423956513405
+    },
+    {
+      "shift": 0.06,
+      "diffusion_best_of_32": 0.009999901081397759,
+      "closest_training": 0.03126511722803116
+    },
+    {
+      "shift": 0.1,
+      "diffusion_best_of_32": 0.0171098369504,
+      "closest_training": 0.0355670340359211
+    },
+    {
+      "shift": 0.15,
+      "diffusion_best_of_32": 0.03959701935454921,
+      "closest_training": 0.044928889721632004
+    }
+  ],
+  "hand_made_targets": {
+    "two-peak target": {
+      "closest_training": 0.026161115616559982,
+      "best_generated": 0.02325837142076128,
+      "median_generated": 0.02388398304554978
+    },
+    "plateau 0.9 over 400-800 Hz": {
+      "closest_training": 0.1783309429883957,
+      "best_generated": 0.415558999230431,
+      "median_generated": 0.4443253135726746
+    }
+  },
+  "design_metrics": {
+    "mean_alpha_400_800": {
+      "generated_mean": 0.7351041350631525,
+      "original_mean": 0.735313833753268
+    },
+    "band_width_Hz": {
+      "generated_mean": 144.5,
+      "original_mean": 144.0
+    },
+    "band90_width_Hz": {
+      "generated_mean": 33.666666666666664,
+      "original_mean": 33.333333333333336
+    },
+    "lambda_over_thickness": {
+      "generated_mean": 12.204232243057415,
+      "original_mean": 12.346726302908337
+    },
+    "FOM_paper_eq8": {
+      "generated_mean": 6.269644381970839,
+      "original_mean": 6.3728382283220135
+    },
+    "folding_factor": {
+      "generated_mean": 3.170527726418859,
+      "original_mean": 3.1917316239969145
+    }
+  }
+}
