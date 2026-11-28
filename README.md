@@ -51,6 +51,22 @@ design to its nearest training design is **1.138** standardised units, versus
 
 ---
 
+## From dataset generation to trained model
+
+The repository is self-contained end to end:
+
+1. **Dataset generation** — `notebooks/paper_dataset_reproduction.ipynb` rebuilds
+   the 60,005-design Track B dataset from the paper's geometry family and
+   thermoviscous labeller, producing `data/mncc_dataset.npz` (already committed).
+2. **Training and evaluation** — `notebooks/MNCC_DDPM_pipeline.ipynb` consumes
+   that dataset, trains the conditional DDPM, runs the full evaluation suite, and
+   writes `mncc_artifacts/`.
+3. **Inference** — `notebooks/mncc_demo.ipynb` loads the committed checkpoint and
+   generates designs for stored or hand-made targets.
+
+See `project_content.md` for the full research dossier (domain primer, Track A
+prototype, Track B design space, physics, verification status, roadmap).
+
 ## Quick start
 
 ### Colab (recommended)
@@ -95,6 +111,7 @@ mncc.design_card(res.x[0], target=target)
 ```text
 mncc-ddpm/
 ├── notebooks/
+│   ├── paper_dataset_reproduction.ipynb   # Track B dataset generation (executed)
 │   ├── MNCC_DDPM_pipeline.ipynb            # full pipeline, unexecuted
 │   ├── MNCC_DDPM_pipeline_executed.ipynb   # same, with outputs from a real run
 │   └── mncc_demo.ipynb                     # inference-only demo
@@ -114,6 +131,7 @@ mncc-ddpm/
 │   ├── COLAB_GUIDE.md
 │   ├── MODEL_CARD.md
 │   └── PIPELINE_NOTES.md
+├── project_content.md                 # authoritative research dossier (Track A/B)
 ├── requirements.txt
 ├── LICENSE
 └── README.md
