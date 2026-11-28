@@ -1,6 +1,6 @@
 # MNCC conditional DDPM - run summary
 
-- dataset: `mncc_dataset.npz` (Track B reproduction)
+- dataset: `mncc_dataset.npz` (reproduced dataset)
 - training designs: 48000 | validation: 6000 | test: 6000
 - conditioning band: 400-900 Hz (51 points)
 - epochs: 150 | final train loss: 0.2693 | best val loss: 0.2471 (epoch 149)
@@ -43,4 +43,4 @@
 | FOM_paper_eq8 | 6.27 | 6.37 |
 | folding_factor | 3.17 | 3.19 |
 
-Artifacts: `mncc_ddpm.pt`, `demo_targets.npz`, `results.json`, `figures/`.
+Artifacts: `model.pt`, `demo_targets.npz`, `results.json`, `figures/`.

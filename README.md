@@ -40,14 +40,14 @@ examples and does **not** memorise: the median distance from a generated
 design to its nearest training design is **1.138** standardised units, versus
 **1.132** for genuinely unseen test designs.
 
-![Target vs generated](mncc_artifacts/figures/06_target_vs_generated.png)
+![Target vs generated](artifacts/figures/06_target_vs_generated.png)
 
 *Eight samples per target, re-simulated. The match holds across the whole
 200–1500 Hz band even though only 400–900 Hz was conditioned on.*
 
 | | |
 |---|---|
-| ![Design card](mncc_artifacts/figures/11_generated_design_card.png) | ![Training](mncc_artifacts/figures/03_training_curve.png) |
+| ![Design card](artifacts/figures/11_generated_design_card.png) | ![Training](artifacts/figures/03_training_curve.png) |
 
 ---
 
@@ -55,47 +55,47 @@ design to its nearest training design is **1.138** standardised units, versus
 
 The repository is self-contained end to end:
 
-1. **Dataset generation** — `notebooks/paper_dataset_reproduction.ipynb` rebuilds
-   the 60,005-design Track B dataset from the paper's geometry family and
+1. **Dataset generation** — `notebooks/dataset_generation.ipynb` rebuilds
+   the 60,005-design dataset from the paper's geometry family and
    thermoviscous labeller, producing `data/mncc_dataset.npz` (already committed).
-2. **Training and evaluation** — `notebooks/MNCC_DDPM_pipeline.ipynb` consumes
+2. **Training and evaluation** — `notebooks/pipeline.ipynb` consumes
    that dataset, trains the conditional DDPM, runs the full evaluation suite, and
-   writes `mncc_artifacts/`.
-3. **Inference** — `notebooks/mncc_demo.ipynb` loads the committed checkpoint and
+   writes `artifacts/`.
+3. **Inference** — `notebooks/demo.ipynb` loads the committed checkpoint and
    generates designs for stored or hand-made targets.
 
-See `project_content.md` for the full research dossier (domain primer, Track A
-prototype, Track B design space, physics, verification status, roadmap).
+See `docs/DESIGN_NOTES.md` for design decisions and verification, and
+`docs/MODEL_CARD.md` for the model card.
 
 ## Quick start
 
 ### Colab (recommended)
 
 1. Upload this folder to `MyDrive/mncc-ddpm`.
-2. Open `notebooks/MNCC_DDPM_pipeline.ipynb` in Colab.
+2. Open `notebooks/pipeline.ipynb` in Colab.
 3. **Runtime → Change runtime type → T4 GPU**.
 4. **Runtime → Run all**.
 
 The full pipeline — dataset validation, physics check, 150 epochs of training,
 the whole evaluation suite, figures and a checkpoint — takes **~5 minutes** on a
-T4. Artifacts land in `/content/mncc_artifacts` and are backed up to Drive.
+T4. Artifacts land in `/content/artifacts` and are backed up to Drive.
 
-The notebook ships **unexecuted**; `notebooks/MNCC_DDPM_pipeline_executed.ipynb`
+The notebook ships **unexecuted**; `notebooks/pipeline_executed.ipynb`
 is the same notebook with outputs from a real run.
 
 ### Local
 
 ```bash
 pip install -r requirements.txt
-jupyter lab notebooks/mncc_demo.ipynb   # inference only, uses mncc_artifacts/
+jupyter lab notebooks/demo.ipynb   # inference only, uses artifacts/
 ```
 
 ```python
 import sys
 sys.path.insert(0, "src")
-import mncc_inference as mncc
+import inference as mncc
 
-mncc.load("mncc_artifacts")                       # validates arch, steps, band, physics
+mncc.load("artifacts")                       # validates arch, steps, band, physics
 target = mncc.reference_spectrum(index=0)          # a realistic held-out target
 res = mncc.generate_designs(target, n=4, n_candidates=64, seed=0)
 
@@ -111,18 +111,18 @@ mncc.design_card(res.x[0], target=target)
 ```text
 mncc-ddpm/
 ├── notebooks/
-│   ├── paper_dataset_reproduction.ipynb   # Track B dataset generation (executed)
-│   ├── MNCC_DDPM_pipeline.ipynb            # full pipeline, unexecuted
-│   ├── MNCC_DDPM_pipeline_executed.ipynb   # same, with outputs from a real run
-│   └── mncc_demo.ipynb                     # inference-only demo
+│   ├── dataset_generation.ipynb   # dataset generation (executed)
+│   ├── pipeline.ipynb            # full pipeline, unexecuted
+│   ├── pipeline_executed.ipynb   # same, with outputs from a real run
+│   └── demo.ipynb                     # inference-only demo
 ├── src/
-│   └── mncc_inference.py                   # physics, design space, DDPM, metrics, I/O
+│   └── inference.py                   # physics, design space, DDPM, metrics, I/O
 ├── data/
 │   ├── mncc_dataset.npz                    # 60,005 designs × 131-point spectra (~30 MB)
 │   ├── reference_units.csv                 # 9 published units + model predictions
 │   └── dataset_card.md                     # provenance and caveats
-├── mncc_artifacts/                         # trained model + evaluation outputs
-│   ├── mncc_ddpm.pt
+├── artifacts/                         # trained model + evaluation outputs
+│   ├── model.pt
 │   ├── demo_targets.npz
 │   ├── results.json
 │   ├── run_summary.md
@@ -131,7 +131,6 @@ mncc-ddpm/
 │   ├── COLAB_GUIDE.md
 │   ├── MODEL_CARD.md
 │   └── PIPELINE_NOTES.md
-├── project_content.md                 # authoritative research dossier (Track A/B)
 ├── requirements.txt
 ├── LICENSE
 └── README.md

@@ -1,9 +1,9 @@
 """
-mncc_inference.py
+inference.py
 =================
-Track B: conditional DDPM for the *paper-faithful* MNCC acoustic metamaterial.
+Conditional DDPM for the *paper-faithful* MNCC acoustic metamaterial.
 
-This module is the reusable half of ``MNCC_DDPM_pipeline.ipynb``.  It consumes the
+This module is the reusable half of ``pipeline.ipynb``.  It consumes the
 reproduced dataset ``data/mncc_dataset.npz`` (60,005 designs, 10-D geometry,
 131-point spectra, 200-1500 Hz) and provides:
 
@@ -12,17 +12,17 @@ reproduced dataset ``data/mncc_dataset.npz`` (60,005 designs, 10-D geometry,
   ``ktube`` / ``scale`` constants;
 * the feasible design space, ``feasible()`` and an MNCC-aware ``repair()``;
 * the conditional DDPM (epsilon-prediction MLP, cosine schedule, classifier-free
-  guidance) with the Track A recipe adapted to ``D = 10`` and a 51-point
+  guidance) adapted to ``D = 10`` and a 51-point
   conditioning band (400-900 Hz);
 * generate-and-filter sampling, spectral metrics, design metrics and plotting;
 * checkpoint save/load with architecture, conditioning-band and physics checks.
 
 Typical use
 -----------
->>> import mncc_inference as mncc
+>>> import inference as mncc
 >>> ds = mncc.load_dataset("data/mncc_dataset.npz")
 >>> S = mncc.split_arrays(ds)
->>> meta = mncc.load("mncc_artifacts")           # after training
+>>> meta = mncc.load("artifacts")           # after training
 >>> target = mncc.reference_spectrum(index=0)
 >>> res = mncc.generate_designs(target, n=4, scale=1.0, n_candidates=64)
 >>> mncc.design_card(res.x[0], target=target)
@@ -30,8 +30,8 @@ Typical use
 All lengths are millimetres in the data/API; the physics converts to metres
 internally.  ``alpha`` is absorptance in [0, 1], not dB and not percent.
 
-Track B only.  Do not pass a 13-D Track A design here, and do not pass a 10-D
-Track B design to ``deper/src/mnc_inference.py``.
+This module is specific to the 10-D MNCC design family.  Do not pass designs
+from any other geometry family here.
 """
 
 from __future__ import annotations
@@ -73,7 +73,7 @@ NCH = 5                                  # geometric channels in an MNCC
 WSUM = WCELL - (NCH + 1) * T0            # = 38 mm shared by w1..w5
 MT = 30                                  # odd modes per direction in the series
 
-# ---- End correction and calibration (paper Table S3; Track B fit) ----
+# ---- End correction and calibration (paper Table S3; calibrated fit) ----
 EPS, DEL = 3.0, 0.3                      # MNCC-1 end-correction values
 KTUBE = 0.45878906249999996              # effective tube length / l0
 SCALE = 0.9828125000000001               # effective channel-length multiplier
@@ -937,7 +937,7 @@ def validate_dataset(ds):
 
 
 # %% [section:io]
-ARTIFACT_FILES = {"checkpoint": "mncc_ddpm.pt", "demo": "demo_targets.npz",
+ARTIFACT_FILES = {"checkpoint": "model.pt", "demo": "demo_targets.npz",
                   "results": "results.json"}
 
 

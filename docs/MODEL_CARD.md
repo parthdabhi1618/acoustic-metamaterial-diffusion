@@ -23,7 +23,7 @@ Research prototype for generative inverse design of single-cell ultraslim acoust
 
 ## Training data
 
-`data/mncc_dataset.npz` is the Track B reproduction:
+`data/mncc_dataset.npz` is the reproduced dataset:
 
 - 60,000 Latin-hypercube designs over the paper's sampling box, labelled with the calibrated model; 5 published MNCC units appended with their own `eps`/`delta` where available.
 - Splits are by design: 48,000 train, 6,000 val, 6,000 test, 5 reference.
@@ -46,8 +46,8 @@ Research prototype for generative inverse design of single-cell ultraslim acoust
 - Metrics: spectral RMSE on 400–900 Hz (mean and best-of-8), a separate full-band 200–1500 Hz RMSE for transparency, and diversity (mean pairwise distance in standardised design space).
 - Additional analyses: novelty (median nearest-training distance), non-uniqueness (near-identical spectra with different geometries), guidance sweep `0–4`, frequency-shift robustness `0–15 %`, hand-made feasible/infeasible targets, design metrics over 60 targets.
 
-The numbers from the recorded run are in `mncc_artifacts/results.json` and
-`mncc_artifacts/run_summary.md`. Headline (60 targets, 8 candidates, 400–900 Hz
+The numbers from the recorded run are in `artifacts/results.json` and
+`artifacts/run_summary.md`. Headline (60 targets, 8 candidates, 400–900 Hz
 band): diffusion **0.0116** mean / **0.0056** best-of-8 RMSE, versus **0.0484**
 for the regression baseline and **0.0344** / **0.0240** for nearest-neighbour
 retrieval. Full-band (200–1500 Hz) diffusion RMSE is **0.0091** / **0.0043**.
@@ -66,8 +66,8 @@ retrieval. Full-band (200–1500 Hz) diffusion RMSE is **0.0091** / **0.0043**.
 - **Wide compliance channels.** `w2` and `w5` can exceed the paper's calibrated 0.5–5 mm width range; labels there are approximate.
 - **Conditioning band.** The model is trained on 400–900 Hz; targets shifted beyond ~6–10 % degrade.
 - **No uncertainty quantification.** RMSE is a ranking score, not a calibrated confidence interval.
-- **Checkpoint is a pickle.** `mncc_ddpm.pt` must be loaded only from a trusted source (`torch.load(..., weights_only=False)`).
-- **Schema isolation.** This model is Track B only (10-D / 131). It is incompatible with Track A (13-D / 81).
+- **Checkpoint is a pickle.** `model.pt` must be loaded only from a trusted source (`torch.load(..., weights_only=False)`).
+- **Schema.** 10-D geometry / 131-point spectrum. Not compatible with any other geometry family or spectrum grid.
 
 ## Ethical / professional framing
 
@@ -76,5 +76,5 @@ This is a research prototype on a synthetic, physics-labelled dataset. Do not pr
 ## Provenance
 
 - Physics and design family: Zeng et al., *Virtual and Physical Prototyping* 21(1), e2669702 (2026), doi:10.1080/17452759.2026.2669702.
-- Dataset reproduction: `paper_dataset_reproduction.ipynb` (Track B), described in `project_content.md` §5–§6.
-- Pipeline and module: this bundle (`MNCC_DDPM_pipeline.ipynb`, `src/mncc_inference.py`).
+- Dataset reproduction: `dataset_generation.ipynb`, described in `docs/DESIGN_NOTES.md` §2.
+- Pipeline and module: this bundle (`pipeline.ipynb`, `src/inference.py`).
